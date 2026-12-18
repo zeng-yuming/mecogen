@@ -44,6 +44,42 @@ mecogen generate   ipsc --stage1 ipsc_stage1.json --checkpoint checkpoints/ipsc_
 mecogen predict    mef  --stage1 paper --split A --day 9 --out mef_A_day9.npz      # Stage-1 parameters used in the paper
 ```
 
+## Prior-knowledge GRN
+
+`mecogen.grn` provides the compact signed GRN a mechanism starts from. The network is fixed before the
+kinetic parameters are fitted and uses no expression data.
+
+* **Knowledge graphs** (no credentials needed): `grn.kg.prior_network(genes, species)` returns the directed,
+  signed STRING regulatory edges among the genes; `grn.kg.go_annotations` and `grn.kg.tf_flags` return Gene
+  Ontology annotations. These edges are candidates, not evidence.
+* **Two-stage literature curation** (Claude API): the construction agent identifies the core regulatory genes
+  and records experimentally investigated interactions (regulator, target, sign, finding, assay, context,
+  reference); a separate verification agent re-reads every cited source, judges evidence, direction, sign and
+  context, and looks for conflicting reports. Both search PubMed, read abstracts and PubMed Central full text,
+  and reject a citation whose text they have not retrieved in the same session. The construction and
+  verification criteria are in `src/mecogen/grn/prompts/`.
+
+```python
+from mecogen import grn
+
+prior = grn.kg.prior_network(["HES1", "NEUROG3", "NEUROD1", "PAX4", "NKX2-2"], "human")   # STRING candidates
+r = grn.construct("human", cell_types="pancreatic progenitor, endocrine progenitor, beta, alpha, enterochromaffin",
+                  context="stage-5 endocrine induction of stem-cell-derived islets")
+v = grn.verify(r.table, species="human")
+grn.write_edges(v.table, "scislet_grn_verified.csv")
+```
+
+```bash
+mecogen grn-kg        --genes HES1,NEUROG3,NEUROD1 --species human --out prior.csv
+mecogen grn-construct --species human --cell-types "..." --context "..." --out edges.csv
+mecogen grn-verify    edges.csv --species human --out verified.csv
+```
+
+The agents need `pip install -e ".[grn]"` and Claude API credentials: `ant auth login`, or set
+`ANTHROPIC_API_KEY`. A construction or verification run makes many API calls (default model
+`claude-opus-5-5`), billed to that account. Setting `NCBI_API_KEY` raises the PubMed rate limit from 3 to 10
+requests per second.
+
 ## Reproducing the paper
 
 ```bash
@@ -73,6 +109,8 @@ The package was checked against the code that produced the paper, on identical i
   included (`torch.use_deterministic_algorithms(True)` makes it repeatable). Sampling and scoring are identical.
 * End to end with the paper's own generator fits: the iPSC-CM and SC-islet Table-1 rows of training seed 2 are
   reproduced exactly (every metric, every generation seed).
+* GRN agents (`tests/test_grn.py`): the tool loop, the request parameters and the citation checks are tested
+  against a mocked Claude API; `MECOGEN_NETWORK_TESTS=1` also queries PubMed, PubMed Central, STRING and QuickGO.
 
 ## Layout
 
@@ -85,8 +123,10 @@ src/mecogen/
   metrics.py              MMD, energy distance, Sinkhorn W2, KS, zero-fraction error
   datasets/               loaders for the processed data
   paper/                  evaluation settings and scoring used in the paper; fitted/ = fitted Stage-1 parameters
+  grn/                    prior-knowledge GRN: kg.py (STRING, GO), literature.py (PubMed, PMC), agent.py
+                          (construction + verification agents), prompts/ (criteria)
 scripts/                  build the processed data files from the public data; reproduce the paper's tables
-tests/                    python tests/test_paper_stage1.py (or pytest tests/); MECOGEN_SLOW=1 adds the Stage-1 fits
+tests/                    pytest tests/; MECOGEN_SLOW=1 adds the Stage-1 fits, MECOGEN_NETWORK_TESTS=1 the web-service queries
 ```
 
 ## Data

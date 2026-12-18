@@ -19,6 +19,9 @@ dependencies = [
     "cma>=3.3",
 ]
 
+[project.optional-dependencies]
+grn = ["anthropic>=2.22"]
+
 [project.scripts]
 mecogen = "mecogen.cli:main"
 
@@ -30,3 +33,4 @@ where = ["src"]
 "mecogen.mechanisms.mef" = ["params.json"]
 "mecogen.mechanisms.scislet" = ["params.json"]
 "mecogen.paper" = ["fitted/*.json"]
+"mecogen.grn" = ["prompts/*.md"]
