@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mecogen"
+version = "0.1.0"
+description = "Mechanism-conditioned generation of single-cell transcriptomes at unseen time points"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "torch>=2.1",
+    "geomloss>=0.2.6",
+    "cma>=3.3",
+]
+
+[project.scripts]
+mecogen = "mecogen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mecogen.mechanisms.ipsc" = ["params.json"]
+"mecogen.mechanisms.mef" = ["params.json"]
+"mecogen.mechanisms.scislet" = ["params.json"]
+"mecogen.paper" = ["fitted/*.json"]

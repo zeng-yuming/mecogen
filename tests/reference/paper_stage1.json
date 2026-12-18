@@ -1,0 +1,56 @@
+{
+ "ipsc": {
+  "11": {
+   "split": "main",
+   "day": 11,
+   "seed": 1011,
+   "sha256": "05534a42cc3e4bb5a0bbc5036f97ec7ea7cb8cd0132872be1cc03595e3a15734"
+  },
+  "15": {
+   "split": "main",
+   "day": 15,
+   "seed": 1015,
+   "sha256": "34f77a0a84eb847d3b441751f10d7391805ecb7e60885a5dbd7a3d96b89c4c71"
+  }
+ },
+ "mef": {
+  "A": {
+   "split": "A",
+   "day": 9.0,
+   "seed": 1000,
+   "sha256": "4e42d6a1d002a2957889f90b94dd4033ee7b3c031a9d641d17db4a0b6ba79641"
+  },
+  "B": {
+   "split": "B",
+   "day": 10.5,
+   "seed": 1000,
+   "sha256": "5ce98783bb6c084ec56fe9179c879233b087701816a7ae9a4046854195680578"
+  },
+  "C": {
+   "split": "C",
+   "day": 15.0,
+   "seed": 1000,
+   "sha256": "b73ab0830d4ad53c43d195ab6af60a696ed7c18fdac0004a2fd2da2d1837015a"
+  },
+  "D": {
+   "split": "D",
+   "day": 18.0,
+   "seed": 1000,
+   "sha256": "3cf60addd290348877e4be423b6c6dec1cf2e1362e448e85ae39a735a2a0029c"
+  }
+ },
+ "scislet": {
+  "6": {
+   "split": "main",
+   "day": 6,
+   "seed": 0,
+   "sha256": "5dbe36404afdbcbb2e8fcaad0f6897412c8c73a031a0cbaf07858f1aca1002dd"
+  },
+  "7": {
+   "split": "main",
+   "day": 7,
+   "seed": 0,
+   "sha256": "fbe43f6820f88fe75d7970e0ef220c4c3e24b60e50197f62610f86be37cfcef4"
+  }
+ }
+}
